@@ -93,11 +93,99 @@ RISC 的指令若要讀寫總線則需要使用顯式load / store 指令，除�
 
 這也是ARM，MIPS，RISC-V 三種RISC 指令集的主要差別所在
 
- 
+ ## 組合語言
+簡報點[這裡](https://www.slideshare.net/ccckmit/3-73472890?next_slideshow=73472890)
+### 資料移動
+![失敗](https://github.com/stayjay/sp110b/blob/master/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202022-03-17%20101152.png)
+
+EX:
+
+![失敗](https://github.com/stayjay/sp110b/blob/master/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202022-03-17%20105429.png)
+
+## 組譯器
+
+### 組譯器簡介
+
+組譯器乃是將組合語言轉換為機器碼的工具,
+
+組合語言 ➔ (組譯器) > 目的檔 (或執行檔)
+
+組譯器是組合語言程式師所使用的主要工具。
+
+[PPT連結](https://www.slideshare.net/ccckmit/4-73472893)
+
+二階段組譯方式
+
+![失敗](https://github.com/stayjay/sp110b/blob/master/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202022-03-17%20110944.png)
+
+## 連結與載入
+
+[PPT連結](https://www.slideshare.net/ccckmit/5-73472900)
+
+### 簡介
+
+> 目的檔
+
+> 一種由程式機器碼與資料碼所組成的格式化檔案結構
+
+> ‧組譯時若有外部標記
+
+> 則必須保留這些標記以代連結時進行處理。
+
+> 這種保留外部標記的機器碼檔,就稱為目的檔。
+
+
+> 執行檔
+
+> 目的檔連結完成後,就會輸出可執行檔。
+
+![失敗](https://github.com/stayjay/sp110b/blob/master/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202022-03-17%20111753.png)
+
+
+> 連結器
+
+> 將許多目的檔連結成一個執行檔的程式
+
+> 載入器
+
+> 將可執行檔載入到記憶體當中執行的程式。
+
+簡單的載入器演算法
+
+1. 將目的檔載入到記憶體
+1. 將程式計數器設為載入起始點
+
+檔載入到記憶體後的結果
+
+直接將整塊目的檔搬入記憶體即可。
+
+### 動態連結
+
+5.5 動態連結
+
+靜態連結
+
+連結器必須將所有使用到的函式庫連結到執行檔中
+
+動態連結
+
+函式庫可以先不需要被連結進來
+
+而是在執行到某函數時,才透過動態連結器尋找並連 結函式庫
+
+可以不用載人全部的函式庫, 以節省記憶體。
+
+
 
 參考網址
 
 [https://www.slideshare.net/ccckmit/2-73472886](https://www.slideshare.net/ccckmit/2-73472886)
 
 [https://zh.wikipedia.org/wiki/%E6%8C%87%E4%BB%A4%E7%AE%A1%E7%B7%9A%E5%8C%96](https://zh.wikipedia.org/wiki/%E6%8C%87%E4%BB%A4%E7%AE%A1%E7%B7%9A%E5%8C%96)
+
+[https://www.slideshare.net/ccckmit/3-73472890?next_slideshow=73472890](https://www.slideshare.net/ccckmit/3-73472890?next_slideshow=73472890)
+
+[https://github.com/stayjay/sp110b/blob/master/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202022-03-17%20110944.png](https://github.com/stayjay/sp110b/blob/master/%E8%9E%A2%E5%B9%95%E6%93%B7%E5%8F%96%E7%95%AB%E9%9D%A2%202022-03-17%20110944.png)
+
+[https://www.slideshare.net/ccckmit/5-73472900](https://www.slideshare.net/ccckmit/5-73472900)
 
