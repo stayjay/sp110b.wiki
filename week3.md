@@ -195,3 +195,8 @@ BNF 與生成規則的關係
 
 ➔ 組合語言
 
+參考資料
+
+[https://www.slideshare.net/ccckmit/8-73472916](https://www.slideshare.net/ccckmit/8-73472916)
+
+[https://www.slideshare.net/ccckmit/7-73472909](https://www.slideshare.net/ccckmit/7-73472909)
