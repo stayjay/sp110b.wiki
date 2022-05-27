@@ -91,3 +91,14 @@ MS. Windows 是一個採用樹狀結構的檔案系統, 兩個 資料夾當中�
 
 UNIX/Linux 是格狀的檔案系統, 您可以利用硬式連結 (Hard Link) 讓兩個資料夾共用一個檔案 (或子資料夾), 形成格狀結構。
 
+### 參考資料
+
+[https://github.com/remzi-arpacidusseau/ostep-translations/tree/master/chinese](https://github.com/remzi-arpacidusseau/ostep-translations/tree/master/chinese)
+
+[https://zh.wikipedia.org/zh-tw/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F](https://zh.wikipedia.org/zh-tw/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F)
+
+[https://zh.wikipedia.org/zh-tw/%E7%94%9F%E4%BA%A7%E8%80%85%E6%B6%88%E8%B4%B9%E8%80%85%E9%97%AE%E9%A2%98](https://zh.wikipedia.org/zh-tw/%E7%94%9F%E4%BA%A7%E8%80%85%E6%B6%88%E8%B4%B9%E8%80%85%E9%97%AE%E9%A2%98)
+
+[https://kinmen6.com/root/%E9%99%B3%E9%8D%BE%E8%AA%A0/%E6%9B%B8%E7%B1%8D/C%EF%BC%83%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/thread.md](https://kinmen6.com/root/%E9%99%B3%E9%8D%BE%E8%AA%A0/%E6%9B%B8%E7%B1%8D/C%EF%BC%83%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/thread.mdhttps://kinmen6.com/root/%E9%99%B3%E9%8D%BE%E8%AA%A0/%E6%9B%B8%E7%B1%8D/C%EF%BC%83%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88/thread.md)
+
+[https://www.slideshare.net/ccckmit/10-73472927](https://www.slideshare.net/ccckmit/10-73472927)
