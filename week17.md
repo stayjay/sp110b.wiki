@@ -481,3 +481,11 @@ scheduler(void)
 }
 ```
 現在，我們已經說明完了《軟體、硬體，時間等三種中斷》的處理方式。
+
+[https://github.com/riscv2os/riscv2os/wiki/xv6CatRead](https://github.com/riscv2os/riscv2os/wiki/xv6CatRead)
+
+[https://github.com/riscv2os/riscv2os/wiki/xv6Kernel](https://github.com/riscv2os/riscv2os/wiki/xv6Kernel)
+
+[https://github.com/riscv2os/riscv2os/wiki/xv6CatWrite](https://github.com/riscv2os/riscv2os/wiki/xv6CatWrite)
+
+[https://github.com/riscv2os/riscv2os/wiki/xv6](https://github.com/riscv2os/riscv2os/wiki/xv6)
