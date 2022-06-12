@@ -12,8 +12,6 @@
 
 ## [第7周](https://github.com/stayjay/sp110b/wiki/week7)
 
-## [第8周](https://github.com/stayjay/sp110b/wiki/week8)
-
 ## [第9周](https://github.com/stayjay/sp110b/wiki/week9)
 
 ## [第10周](https://github.com/stayjay/sp110b/wiki/week10)
