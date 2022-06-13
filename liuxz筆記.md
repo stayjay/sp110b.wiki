@@ -1,3 +1,5 @@
+資工二110910507王證傑
+
 下載CentOS linux image[http://ftp.ksu.edu.tw/pub/CentOS/7.9.2009/isos/x86_64/CentOS-7-x86_64-DVD-2009.iso](http://ftp.ksu.edu.tw/pub/CentOS/7.9.2009/isos/x86_64/CentOS-7-x86_64-DVD-2009.iso)
 
 書本訂購網址[https://www.books.com.tw/products/0010755095](https://www.books.com.tw/products/0010755095)
