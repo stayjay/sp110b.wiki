@@ -20,6 +20,15 @@
 
 9.mysgl
 
+10.DNS basic
+
+11.ipv6
+
+12.NAT
+
+13.DHCP
+
+
 為最基本
 
 hostnamectl set-hostname 帳號名稱
@@ -57,5 +66,61 @@ ssh-copy-id root@centos
 結果
 
 ![image](https://user-images.githubusercontent.com/79733353/188461806-48853b48-1bac-45fb-a15d-7993545cf9b5.png)
+
+第二周
+
+[[CentOS 7 下 yum 安装和配置 NFS](https://qizhanming.com/blog/2018/08/08/how-to-install-nfs-on-centos-7)](https://qizhanming.com/blog/2018/08/08/how-to-install-nfs-on-centos-7)
+
+stat b.txt  (b.txt詳細資訊
+
+[GNU / Linux 各種壓縮與解壓縮指令](http://note.drx.tw/2008/04/command.html)
+
+tzr -czvf teat.tar.gz test (壓縮檔案為test.tar.gz
+
+![image](https://user-images.githubusercontent.com/79733353/189595115-b0757289-d310-46ab-9f65-045656adaac3.png)
+
+伺服器
+
+![image](https://user-images.githubusercontent.com/79733353/189595625-dca3ed6f-6c2c-4507-acf8-58e2324df38e.png)
+
+主機名稱
+
+![image](https://user-images.githubusercontent.com/79733353/189595767-077ca9e9-a71d-49fa-84d5-ffd4d91b1056.png)
+
+手動網路資料夾配置
+
+![image](https://user-images.githubusercontent.com/79733353/189595835-f400850e-df86-4de2-86ad-f3022ca2d5ee.png)
+
+
+![image](https://user-images.githubusercontent.com/79733353/189597601-961a69a6-9cec-4c5d-a1fa-84f8622c5b2f.png)
+
+備份指令
+
+![image](https://user-images.githubusercontent.com/79733353/189597754-596e71ec-1791-4550-bf97-5e77457062db.png)
+
+timedatectl set-timezone Asia/Taiwan (時間設定
+
+呈現時間
+
+![image](https://user-images.githubusercontent.com/79733353/189600824-b5ae8d22-24df-4b7a-921c-af4f9d3eee86.png)
+
+更新系統時間
+
+ntpdate clock.stdtime.gov.tw
+
+寫入到Liuxz
+
+hwclock -w
+
+[Linux 設定 crontab 例行性工作排程教學與範例](https://blog.gtwang.org/linux/linux-crontab-cron-job-tutorial-and-examples/)
+
+### 必考題
+
+例如每小時以 gtwang 帳號權限執行一次，則可以這樣寫：
+```
+# 每小時以 gtwang 帳號權限執行一次
+0 * * * * gtwang /home/gtwang/script.sh --your --parameter
+```
+在系統的 crontab 設定檔中，只是多了一個使用者的欄位，其餘的設定方式都跟一般使用者的 crontab 相同。
 
 
