@@ -2,6 +2,8 @@
 
 ![image](https://user-images.githubusercontent.com/79733353/188368171-d8f4d316-f636-4232-a768-0f25fe233294.png)
 
+由於nas ftp server被攻擊,所以user的密碼更改為user1234@#
+
 1.Linux installation
 
 2.network setting {networkManager,networking
@@ -67,7 +69,7 @@ ssh-copy-id root@centos
 
 ![image](https://user-images.githubusercontent.com/79733353/188461806-48853b48-1bac-45fb-a15d-7993545cf9b5.png)
 
-第二周
+# 第二周
 
 [[CentOS 7 下 yum 安装和配置 NFS](https://qizhanming.com/blog/2018/08/08/how-to-install-nfs-on-centos-7)](https://qizhanming.com/blog/2018/08/08/how-to-install-nfs-on-centos-7)
 
@@ -122,5 +124,15 @@ hwclock -w
 0 * * * * gtwang /home/gtwang/script.sh --your --parameter
 ```
 在系統的 crontab 設定檔中，只是多了一個使用者的欄位，其餘的設定方式都跟一般使用者的 crontab 相同。
+
+# 第三周
+
+[透過SAMBA讓CentOS與Windows共享目錄](https://josephjsf2.github.io/linux/2019/11/01/share_centos_folder_with_windows.html)
+
+![image](https://user-images.githubusercontent.com/79733353/190968687-716bd51a-67b1-4b21-9ac6-1d7e7c1da3b9.png)
+
+創建資料夾
+
+![image](https://user-images.githubusercontent.com/79733353/190970983-0ea05848-0876-4063-92e8-77e958bde7b4.png)
 
 
