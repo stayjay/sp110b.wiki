@@ -136,3 +136,44 @@ hwclock -w
 ![image](https://user-images.githubusercontent.com/79733353/190970983-0ea05848-0876-4063-92e8-77e958bde7b4.png)
 
 
+# 第四周
+
+![image](https://user-images.githubusercontent.com/79733353/192209485-2c367a2a-d708-4828-939c-5f7d290b9b2a.png)
+
+reboot your computer
+
+![image](https://user-images.githubusercontent.com/79733353/192209566-8992ec3d-9f6a-48ba-bd1d-a0413cc6066d.png)
+
+![image](https://user-images.githubusercontent.com/79733353/192209616-0b932742-0b46-4aa6-a1b2-cd1705b333c7.png)
+
+![image](https://user-images.githubusercontent.com/79733353/192209657-61098b89-367d-4a3d-9ea1-2aa0a2d495a1.png)
+
+![image](https://user-images.githubusercontent.com/79733353/192209708-1f4a4b62-7e81-4fdd-8bf3-18ec07d6fe59.png)
+
+![image](https://user-images.githubusercontent.com/79733353/192209744-8d2fad8f-ab8e-46b8-a8d8-ece692bc8209.png)
+
+![image](https://user-images.githubusercontent.com/79733353/192209792-a0134021-64fa-409f-aa9b-564bafc814f0.png)
+
+### rmp 考試必考
+
+
+
+![image](https://user-images.githubusercontent.com/79733353/192215438-18631b40-dcbf-4aab-9bdc-7fcc8b412412.png)
+
+
+```
+wget https://src.fedoraproject.org/lookaside/extras/htop/htop-2.2.0.tar.gz/sha512/ec1335bf0e3e0387e5e50acbc508d0effad19c4bc1ac312419dc97b82901f4819600d6f87a91668f39d429536d17304d4b14634426a06bec2ecd09df24adc62e/htop-2.2.0.tar.gz  # compile tool
+
+yum groupinstall "Development Tools"  # include compile tool
+yum install ncurses-devel  # install libarary
+tar xvfz htop-2.2.0.tar.gz # 解壓縮
+
+cd htop-2.2.0  # 進入資料夾
+./configure
+make  # compile file
+make install  # 把執行檔放到執行檔的位置，配置檔放到配置檔的位置。
+htop  # 如果成功就可以執行，按下q可以離開
+
+```
+
+
