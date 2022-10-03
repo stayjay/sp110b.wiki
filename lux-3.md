@@ -176,4 +176,66 @@ htop  # 如果成功就可以執行，按下q可以離開
 
 ```
 
+# 第五週
+
+```
+rpm -qa | grep httpd
+systemctl start httpd
+systemctl status httpd
+netstat -tunlp | grep 21
+netstat -tunlp | grep 80
+```
+
+
+[安裝ngrok](https://snapcraft.io/install/ngrok/centos)
+
+```
+sudo yum install epel-release
+
+sudo yum install snapd
+
+sudo systemctl enable --now snapd.socket
+
+sudo ln -s /var/lib/snapd/snap /snap
+
+sudo snap install ngrok
+```
+
+下載
+```
+wget https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-amd64.tgz --no-check-certificate
+```
+解壓縮
+```
+tar xvfz ngrok-v3-stable-linux-amd64.tgz
+```
+```
+ps -ef |grep ngrok
+curl 127.0.0.1
+vim /etc/httpd/conf/httpd.conf
+(systemctl restart httpd)
+netstat -tunlp |grep 80
+./ngrok config add-authtoken 2Fc71mwwejYlHjhjDOcuDX0X9sQ_7kiqgVzR3A7MW3tFUYrmL
+
+./ngrok http 80
+```
+讀取檔案並輸出-dd
+
+統計檔案與字數-wc
+
+-l:顯示行數
+-c:顯示字元數
+-w:顯示英文字節
+
+![image](https://user-images.githubusercontent.com/79733353/193529243-de251858-f5d7-4835-b626-7b8b0f8e3bb4.png)
+
+![image](https://user-images.githubusercontent.com/79733353/193530061-381906ea-150e-49cb-87f6-d820d9b02db0.png)
+
+![image](https://user-images.githubusercontent.com/79733353/193530093-d8b7fa54-08ab-4cea-8957-803256cd6455.png)
+
+![image](https://user-images.githubusercontent.com/79733353/193530120-93906be8-1e85-4913-be0a-7b7170f5b65a.png)
+
+![image](https://user-images.githubusercontent.com/79733353/193530151-6d3c6b8a-830b-4d9a-a4ed-135159a1a758.png)
+
+![image](https://user-images.githubusercontent.com/79733353/193530181-bc894964-2e63-4b5f-aa62-cd6e717100db.png)
 
