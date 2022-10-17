@@ -239,3 +239,52 @@ netstat -tunlp |grep 80
 
 ![image](https://user-images.githubusercontent.com/79733353/193530181-bc894964-2e63-4b5f-aa62-cd6e717100db.png)
 
+# 第七周
+
+[https://help.aliyun.com/document_detail/41345.html](https://help.aliyun.com/document_detail/41345.html)
+
+安装软件
+执行如下命令，安装软件。
+```
+yum install -y ppp pptpd
+```
+执行vi /etc/pptpd.conf命令， 编辑配置文件，删除下列两行命令符前面的“#”，保存后退出。
+```
+#localip 192.168.0.1
+#remoteip 192.168.0.234-238,192.168.0.245
+```
+执行vi /etc/ppp/options.pptpd命令，将ms-dns修改为223.5.5.5和223.6.6.6。保存后退出。
+```
+#ms-dns 10.0.0.1
+#ms-dns 10.0.0.2
+ms-dns 223.5.5.5
+ms-dns 223.6.6.6
+```
+执行vi /etc/ppp/chap-secrets命令，设置pptpd的用户名和密码。根据需要添加账号，一行只添加一个用户账号。按照“用户名 pptpd 密码 IP地址”格式输入，每一项用空格隔开。保存后退出。
+示例：test pptpd 123456 ，其中“*”表示所有IP。
+```
+# Secrets for authentication using CHAP
+# client server secret IP addresses
+test pptpd 123456 *
+```
+执行vi /etc/ppp/ip-up命令，设置最大传输单元MTU。在命令符[ -x /etc/ppp/ip-up.local ] && /etc/ppp/ip-up.local “$@”下方添加 ifconfig ppp0 mtu 1472。
+```
+/etc/ppp/ip-up. ipv6to4 ${LOGDEVICE}
+[ -x /etc/ppp/ip-up.local ] && /etc/ppp/ip-up.local “$@”
+ifconfig ppp0 mtu 1472
+```
+执行vi /etc/sysctl.conf命令，编辑配置文件，添加net.ipv4.ip_forward = 1配置，保存后退出。
+```
+net.ipv4.ip_forward = 1
+```
+执行sysctl -p命令，使修改后的参数生效。
+
+再用systemctl status httpd 確認
+
+
+ssh 遠端登入
+
+spc 跨遠端複製
+
+![image](https://user-images.githubusercontent.com/79733353/196118077-55c29e01-e630-4fc8-9c23-6063b19c01ee.png)
+
