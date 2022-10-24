@@ -288,3 +288,56 @@ spc 跨遠端複製
 
 ![image](https://user-images.githubusercontent.com/79733353/196118077-55c29e01-e630-4fc8-9c23-6063b19c01ee.png)
 
+# 第八周
+
+期中考 第九章~11
+
+
+![image](https://user-images.githubusercontent.com/79733353/197455944-3d342968-c8f0-4c0f-a95d-4e5b47f9ab71.png)
+
+![image](https://user-images.githubusercontent.com/79733353/197456643-05a0d130-bbde-4db3-a50f-51a3b4ced996.png)
+
+![image](https://user-images.githubusercontent.com/79733353/197456768-d477898c-3206-4c7a-bd02-fcb7c701ed92.png)
+
+![image](https://user-images.githubusercontent.com/79733353/197457330-0ff8d598-d571-4ccc-8297-411ac793125e.png)
+
+ping幾次
+```
+ping -c 
+
+```
+
+![image](https://user-images.githubusercontent.com/79733353/197463760-2fb47513-1872-45b6-9105-001d3579ca20.png)
+
+![image](https://user-images.githubusercontent.com/79733353/197463817-3056d64e-c71a-4a4b-90e6-ad9692879bf7.png)
+
+![image](https://user-images.githubusercontent.com/79733353/197463846-0060067e-2261-45e0-87ce-d74a825988d1.png)
+
+![image](https://user-images.githubusercontent.com/79733353/197465231-0504ee3a-782c-4c1f-bf9a-fb44d7187d95.png)
+
+![image](https://user-images.githubusercontent.com/79733353/197465501-6fbb33b5-67df-4ea7-a11d-cdf8f8d79963.png)
+
+![image](https://user-images.githubusercontent.com/79733353/197465893-a8f0e346-9b40-43d0-87b1-cb1bbde2ef3b.png)
+
+產生5為大小固定亂數
+
+![image](https://user-images.githubusercontent.com/79733353/197473691-9524c3ea-87db-4692-8d70-dddd388a420c.png)
+
+![image](https://user-images.githubusercontent.com/79733353/197474187-939ac522-9fd8-4512-8232-c75ac4429682.png)
+
+![image](https://user-images.githubusercontent.com/79733353/197474986-f081336e-797b-4a97-82c8-cfae7c0a94c7.png)
+
+![image](https://user-images.githubusercontent.com/79733353/197476828-4b246e81-d86f-44ae-8a2b-8d90b563f6f6.png)
+
+![image](https://user-images.githubusercontent.com/79733353/197476857-f928385b-bd76-4ead-8496-43c6dc2febfb.png)
+
+![image](https://user-images.githubusercontent.com/79733353/197477907-6090960e-19ed-4af6-b1df-4d1b106d337b.png)
+
+![image](https://user-images.githubusercontent.com/79733353/197479525-74c2f00c-d15a-4a50-b86c-c8a1d24e40b1.png)
+
+
+
+
+
+
+
