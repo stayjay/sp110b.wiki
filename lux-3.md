@@ -335,6 +335,32 @@ ping -c
 
 ![image](https://user-images.githubusercontent.com/79733353/197479525-74c2f00c-d15a-4a50-b86c-c8a1d24e40b1.png)
 
+# 第10周
+
+三台虛擬機
+分別是7-1 7-2 7-3
+```
+centos7 (ip addr add 192.168.1.1/24 brd + dev ens33)
+```
+
+7-1
+![image](https://user-images.githubusercontent.com/79733353/200243957-4a94a3cf-e8e5-4531-bf18-740181a1130a.png)
+
+7-2
+
+![image](https://user-images.githubusercontent.com/79733353/200244564-435f851c-42a4-448d-83f4-c04824434792.png)
+
+7-3
+
+![image](https://user-images.githubusercontent.com/79733353/200244681-5083a78f-d3ed-46a6-abdb-28f7f7c175c8.png)
+
+7-2
+
+![image](https://user-images.githubusercontent.com/79733353/200244815-71684632-ea0f-448e-a8f6-078633d4a40d.png)
+
+
+
+
 
 
 
