@@ -358,6 +358,9 @@ centos7 (ip addr add 192.168.1.1/24 brd + dev ens33)
 
 ![image](https://user-images.githubusercontent.com/79733353/200244815-71684632-ea0f-448e-a8f6-078633d4a40d.png)
 
+![image](https://user-images.githubusercontent.com/79733353/200245079-3d444cc5-540a-45be-a050-7dc8691d02aa.png)
+
+![image](https://user-images.githubusercontent.com/79733353/200245158-feea74c9-5124-41ea-9b8c-44e5c639e243.png)
 
 
 
