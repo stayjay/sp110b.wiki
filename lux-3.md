@@ -363,6 +363,26 @@ centos7 (ip addr add 192.168.1.1/24 brd + dev ens33)
 ![image](https://user-images.githubusercontent.com/79733353/200245158-feea74c9-5124-41ea-9b8c-44e5c639e243.png)
 
 
+# 第11周
+
+systemctl status network
+
+
+![image](https://user-images.githubusercontent.com/79733353/201595615-9e7e9e84-c335-47f8-aac3-88af3de64efd.png)
+
+![image](https://user-images.githubusercontent.com/79733353/201595640-149ad6ca-9ab4-41b4-80ae-d5f48bc9c319.png)
+
+![image](https://user-images.githubusercontent.com/79733353/201595691-e1ca2870-cb9c-459a-863e-990e09728b02.png)
+
+![image](https://user-images.githubusercontent.com/79733353/201595723-e658e896-a326-409a-8d2c-aa1dd0fa8391.png)
+
+![image](https://user-images.githubusercontent.com/79733353/201595760-00de7071-f229-469f-a68f-d3898f34ae5d.png)
+
+![image](https://user-images.githubusercontent.com/79733353/201606516-7c2bfdd0-d131-457c-a4e7-f7376f6980dd.png)
+
+[https://www.lijyyh.com/2011/11/0-balance-rr-l-round-robin-salve-salve.html](https://www.lijyyh.com/2011/11/0-balance-rr-l-round-robin-salve-salve.html)
+
+
 
 
 
