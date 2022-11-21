@@ -382,8 +382,17 @@ systemctl status network
 
 [https://www.lijyyh.com/2011/11/0-balance-rr-l-round-robin-salve-salve.html](https://www.lijyyh.com/2011/11/0-balance-rr-l-round-robin-salve-salve.html)
 
+### 第11周
 
+![image](https://user-images.githubusercontent.com/79733353/202985821-9a6f6701-030b-4cb2-bb5d-c5d7da320636.png)
 
+![image](https://user-images.githubusercontent.com/79733353/202985862-4c026edd-226e-4b1a-9055-88a40bb815d4.png)
+
+![image](https://user-images.githubusercontent.com/79733353/202985944-6de43a7b-5a72-45bf-adc7-d23844b605e3.png)
+
+![image](https://user-images.githubusercontent.com/79733353/202986388-c8e5d932-071c-4b1b-83f3-f672da8f2bdf.png)
+
+[https://blog.gtwang.org/linux/linux-create-systemd-service-unit-for-python-echo-server-tutorial-examples/](https://blog.gtwang.org/linux/linux-create-systemd-service-unit-for-python-echo-server-tutorial-examples/)
 
 
 
