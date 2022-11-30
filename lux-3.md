@@ -395,6 +395,28 @@ systemctl status network
 [https://blog.gtwang.org/linux/linux-create-systemd-service-unit-for-python-echo-server-tutorial-examples/](https://blog.gtwang.org/linux/linux-create-systemd-service-unit-for-python-echo-server-tutorial-examples/)
 
 
+第12周
+
+[https://lab.twidc.net/lamplinuxapachemysql-php-centos7/](https://lab.twidc.net/lamplinuxapachemysql-php-centos7/)
+
+![image](https://user-images.githubusercontent.com/79733353/204687747-d42b74ef-491a-4f46-9d4e-9c8e5f5d7209.png)
+
+![image](https://user-images.githubusercontent.com/79733353/204687760-65469f84-e7d5-47ff-8fe3-089a4b38c4b8.png)
+
+![image](https://user-images.githubusercontent.com/79733353/204687784-c36f29cf-6ccb-4761-abc5-918c1bb91465.png)
+
+![image](https://user-images.githubusercontent.com/79733353/204688011-1319ea2c-fbe5-43dc-8d38-da62e1ad8a52.png)
+
+[https://clay-atlas.com/blog/2019/11/21/sql-table-create-insert-update-remove-delete/](https://clay-atlas.com/blog/2019/11/21/sql-table-create-insert-update-remove-delete/)
+
+
+![image](https://user-images.githubusercontent.com/79733353/204688400-0373b7a0-a40d-498c-bb07-e4b49b786177.png)
+
+
+
+
+
+
 
 
 
