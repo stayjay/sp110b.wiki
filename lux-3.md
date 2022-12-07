@@ -412,6 +412,28 @@ systemctl status network
 
 ![image](https://user-images.githubusercontent.com/79733353/204688400-0373b7a0-a40d-498c-bb07-e4b49b786177.png)
 
+## 第13周
+
+![image](https://user-images.githubusercontent.com/79733353/206062410-2040d990-750c-4e9a-af45-a03995e6f954.png)
+
+![image](https://user-images.githubusercontent.com/79733353/206062773-d7611ec4-3bdc-46a7-b2d4-372a44893133.png)
+
+![image](https://user-images.githubusercontent.com/79733353/206062856-3bbc2b58-d596-4cbf-a9a1-ab813e473811.png)
+
+![image](https://user-images.githubusercontent.com/79733353/206062904-b63d043c-320e-4c1b-9a13-89d8cbb31cf9.png)
+
+![image](https://user-images.githubusercontent.com/79733353/206063446-8ccab42f-2d20-4178-8e8f-465aef82bea7.png)
+
+![image](https://user-images.githubusercontent.com/79733353/206063495-a0a45126-3bff-4efd-a6ba-8c94f2448d24.png)
+
+![image](https://user-images.githubusercontent.com/79733353/206063535-c97163da-44d6-46d8-a965-2737f4f92d71.png)
+
+![image](https://user-images.githubusercontent.com/79733353/206063561-3ed0624d-2e9d-4a39-b60f-355662d6efcb.png)
+
+
+
+
+
 
 
 
