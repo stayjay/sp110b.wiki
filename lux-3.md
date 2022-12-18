@@ -33,9 +33,12 @@
 
 為最基本
 
+```
+
 hostnamectl set-hostname 帳號名稱
 
 gedit /etc/hosts
+```
 
 ![image](https://user-images.githubusercontent.com/79733353/188452468-c654fda1-9caa-48ce-95d6-34a4c05a69cd.png)
 
@@ -49,20 +52,58 @@ ping 192.168.56.**(ip位置
 
 關掉防火牆 兩台虛擬機都要
 
+```
+getenforce
+
+setenforce 0
+
+```
+```
+:查看防火狀態
+
+systemctl status firewalld
+
+2:暫時關閉防火牆
+
+systemctl stop firewalld
+
+3:永久關閉防火牆
+
+systemctl disable firewalld
+
+4:重啟防火牆
+
+systemctl enable firewalld
+
+```
+★★ 永久性的關掉 selinux ★★ 
+
+```
+$ sudo vi /etc/sysconfig/selinux     
+找到
+SELINUX=enforcing
+然後修改為
+SELINUX=disabled
+要重新開機 reboot / restart 後才會套用
+```
+
+
 ![image](https://user-images.githubusercontent.com/79733353/188452928-d8203a30-46f6-4bf6-90c5-f2b88c7a721e.png)
-
+```
 systemctl start sshd
-
+```
 ![image](https://user-images.githubusercontent.com/79733353/188453508-98a40faa-efb5-4400-9187-5bc23cd95809.png)
 
-ssh-keygen   公鑰
-
+公鑰
+```
+ssh-keygen   
+```
 ![image](https://user-images.githubusercontent.com/79733353/188453728-9a8b9d52-e0f3-45f6-8051-29dc25ce3e60.png)
 
 傳送公要到另一個虛擬機
-
+```
 ssh-copy-id root@centos
-
+```
 ![image](https://user-images.githubusercontent.com/79733353/188461620-5c99eb1c-52cd-476d-987e-a559dfdda149.png)
 
 結果
@@ -72,6 +113,119 @@ ssh-copy-id root@centos
 # 第二周
 
 [[CentOS 7 下 yum 安装和配置 NFS](https://qizhanming.com/blog/2018/08/08/how-to-install-nfs-on-centos-7)](https://qizhanming.com/blog/2018/08/08/how-to-install-nfs-on-centos-7)
+### 服务端
+
+服务端安装
+使用 yum 安装 NFS 安装包。
+```
+$ sudo yum install nfs-utils
+```
+服务端配置
+设置 NFS 服务开机启动
+```
+$ sudo systemctl enable rpcbind
+$ sudo systemctl enable nfs
+```
+启动 NFS 服务
+```
+$ sudo systemctl start rpcbind
+$ sudo systemctl start nfs
+```
+防火墙需要打开 rpc-bind 和 nfs 的服务(關掉就不用打)
+```
+$ sudo firewall-cmd --zone=public --permanent --add-service={rpc-bind,mountd,nfs}
+success
+$ sudo firewall-cmd --reload
+success
+```
+配置共享目录
+服务启动之后，我们在服务端配置一个共享目录
+```
+$ sudo mkdir /data
+$ sudo chmod 755 /data
+```
+根据这个目录，相应配置导出目录
+```
+$ sudo vi /etc/exports
+```
+添加如下配置((192.168.0.0是客戶端的)
+```
+/data/     192.168.0.0/24(rw,sync,no_root_squash,no_all_squash)
+```
+/data: 共享目录位置。
+192.168.0.0/24: 客户端 IP 范围，* 代表所有，即没有限制。
+rw: 权限设置，可读可写。
+sync: 同步共享目录。
+no_root_squash: 可以使用 root 授权。
+no_all_squash: 可以使用普通用户授权。
+:wq 保存设置之后，重启 NFS 服务。
+```
+$ sudo systemctl restart nfs
+```
+可以检查一下本地的共享目录
+```
+$ showmount -e localhost
+```
+Export list for localhost:
+/data 192.168.0.0/24
+这样，服务端就配置好了，接下来配置客户端，连接服务端，使用共享目录。
+
+客户端安装
+与服务端类似
+```
+$ sudo yum install nfs-utils
+```
+客户端配置
+设置 rpcbind 服务的开机启动
+```
+$ sudo systemctl enable rpcbind
+```
+启动 NFS 服务
+```
+$ sudo systemctl start rpcbind
+```
+注意
+
+客户端不需要打开防火墙，因为客户端时发出请求方，网络能连接到服务端即可。
+客户端也不需要开启 NFS 服务，因为不共享目录。
+
+客户端连接 NFS
+先查服务端的共享目录(ip是服務端)
+```
+$ showmount -e 192.168.0.1
+```
+
+在客户端创建目录
+```
+$ sudo mkdir /data
+```
+挂载(192.168.0.1是伺服端ip)
+```
+$ sudo mount -t nfs 192.168.0.1:/data /data
+```
+挂载之后，可以使用 mount 命令查看一下
+```
+$ mount
+```
+...
+...
+192.168.0.1:/data on /data type nfs4 (rw,relatime,sync,vers=4.1,rsize=131072,wsize=131072,namlen=255,hard,proto=tcp,port=0,timeo=600,retrans=2,sec=sys,clientaddr=192.168.0.100,local_lock=none,addr=192.168.0.101)
+
+这说明已经挂载成功了。
+
+测试 NFS
+测试一下，在客户端向共享目录创建一个文件
+```
+$ cd /data
+$ sudo touch a
+```
+之后取 NFS 服务端 (192.168.0.0 )查看一下
+```
+$ cd /data
+$ ll
+```
+total 0
+-rw-r--r--. 1 root root 0 Aug  8 18:46
 
 stat b.txt  (b.txt詳細資訊
 
@@ -128,6 +282,45 @@ hwclock -w
 # 第三周
 
 [透過SAMBA讓CentOS與Windows共享目錄](https://josephjsf2.github.io/linux/2019/11/01/share_centos_folder_with_windows.html)
+```
+yum install samba samba-client samba-common -y
+mkdir test_samba
+mkdir -p /test_samba
+chown nobody /test_samba/
+
+vim /etc/samba/smb.conf
+[global]
+        security = user
+[test]
+		comment = for test
+		path = /test_samba
+		read only = no
+		guest  ok = yes
+		browerable = yes
+:wq!
+
+testparm
+systemctl start smb
+(netstat -tunlp |grep smb)
+systemctl status smb
+smbpasswd -a user
+user
+cd /test_samba/
+ls
+echo "hi" > hi.txt
+(cat /etc/samba/smb.conf)
+(ll -d /test_samba/)
+chmod 777 /test_samba/
+```
+用window+r 輸入ip 進去test新增a.txt
+```
+ls
+cat a.txt
+```
+
+### 開新虛擬機 更改磁碟要割/ , swap,  /boot (500M), /home 
+
+
 
 ![image](https://user-images.githubusercontent.com/79733353/190968687-716bd51a-67b1-4b21-9ac6-1d7e7c1da3b9.png)
 
@@ -137,6 +330,29 @@ hwclock -w
 
 
 # 第四周
+
+![image](https://user-images.githubusercontent.com/79733353/208283439-8d0a0f5a-1eb7-42e4-9e73-3779895a01b7.png)
+
+```
+# 找到quite加上 1 ，按下f10，進入單人模式，要輸入root密碼
+vi /etc/fstab
+# usrquota,grpquota   加入到default後面，根據user和group進行分類
+# mount -o remount /  # 掛載到根目錄
+# mount -a
+reboot
+
+# 再次進入單人模式
+cat /etc/mtab | grep usrquota  # 檢查quota是否出現，沒有出現(/dev/sda  noquota)，就代表失敗了
+
+xfs_quota -xc 'report -h' /home 
+
+xfs_quota -xc "free -h" /home  # 告訴使用者資料使用量
+xfs_quota -xc "quota -h user" /home # 查詢單個使用者資料使用量(user是使用者名稱)
+xfs_quota -xc "limit bsoft=10m bhard=12m user" /home  # 針對user，設定soft上限跟hard上限
+su - user # 切換到user
+dd if=/dev/zero of=test bs=1M count=13  # dev/zero是零裝置，會給出很多的0，使用dd指令，讀取資料放到test，讀取1MB，讀取13次，所以會有13MB
+ll -h # 查看硬體使用量
+```
 
 ![image](https://user-images.githubusercontent.com/79733353/192209485-2c367a2a-d708-4828-939c-5f7d290b9b2a.png)
 
@@ -185,7 +401,14 @@ systemctl status httpd
 netstat -tunlp | grep 21
 netstat -tunlp | grep 80
 ```
-
+下載
+```
+wget https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-amd64.tgz --no-check-certificate
+```
+解壓縮
+```
+tar xvfz ngrok-v3-stable-linux-amd64.tgz
+```
 
 [安裝ngrok](https://snapcraft.io/install/ngrok/centos)
 
@@ -201,14 +424,7 @@ sudo ln -s /var/lib/snapd/snap /snap
 sudo snap install ngrok
 ```
 
-下載
-```
-wget https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-amd64.tgz --no-check-certificate
-```
-解壓縮
-```
-tar xvfz ngrok-v3-stable-linux-amd64.tgz
-```
+
 ```
 ps -ef |grep ngrok
 curl 127.0.0.1
@@ -280,11 +496,21 @@ net.ipv4.ip_forward = 1
 执行sysctl -p命令，使修改后的参数生效。
 
 再用systemctl status httpd 確認
+```
+(vim /etc/ppp/options.pp tpd)
+(ms-dns)
+(ms-dns 8.8.8.8)
+(ms-dns 9.9.9.9)
+(:wq)
+systemctl status firewalld
+getenforce
+systemctl start pptpd
+systemctl status pptpd
+(systemctl restart pptpd)
+```
+用Window的新增VPN連線
 
-
-ssh 遠端登入
-
-spc 跨遠端複製
+![失敗](https://github.com/Uriel58/yyass/raw/main/linuxpic/image-20221022123814579.png)
 
 ![image](https://user-images.githubusercontent.com/79733353/196118077-55c29e01-e630-4fc8-9c23-6063b19c01ee.png)
 
