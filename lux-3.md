@@ -579,7 +579,7 @@ ip addr add 10.0.0.1/24 brd + dev ens36(enp0s8)
 ip addr add 192.168.1.254/24 brd + dev ens33(enp0s3)
 (ifconfig)
 (ip route show)
-iptables -t nat -A POSTROUTING -s 192.168.1.0/24 -o ens36 -j MASQUERADE
+iptables -t nat -A POSTROUTING -s 192.168.1.0/24 -o enp0s8 -j MASQUERADE
 iptables -t nat -L
 #在centos7-3
 ip addr add 10.0.0.2/24 brd + dev ens0s3(enp0s3)
@@ -592,7 +592,7 @@ echo 1 > /proc/sys/net/ipv4/ip_forward
 #在centos7
 ping 10.0.0.2
 #在centos7-3
-tcp -Un -i enp0s3
+tcpdump -U -n -i enp0s3
 wireshark
 ///ip addr add 192.168.1.254 brd + dev ens0s3
 ///ip route add default via 192.168.1.
