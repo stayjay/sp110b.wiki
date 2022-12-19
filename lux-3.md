@@ -566,7 +566,36 @@ ping -c
 三台虛擬機
 分別是7-1 7-2 7-3
 ```
-centos7 (ip addr add 192.168.1.1/24 brd + dev ens33)
+su
+#centos7 (192.168.1.1)——-(192.168.1.254)centos 7-2 (10.1.1.1)=======(10.1.1.2) centos7-3
+#在centos7
+ip addr add 192.168.1.1/24 brd + dev ens33(enp0s3)
+ip route add default via 192.168.1.254
+ip route show
+(ifconfig)
+(ifconfig ens33 0)///清除設定
+#在centos7-2
+ip addr add 10.0.0.1/24 brd + dev ens36(enp0s8)
+ip addr add 192.168.1.254/24 brd + dev ens33(enp0s3)
+(ifconfig)
+(ip route show)
+iptables -t nat -A POSTROUTING -s 192.168.1.0/24 -o ens36 -j MASQUERADE
+iptables -t nat -L
+#在centos7-3
+ip addr add 10.0.0.2/24 brd + dev ens0s3(enp0s3)
+ip route add default via 10.0.0.1
+ip route show
+#在centos7-2
+ping 10.0.0.2
+ping 192.168.1.1
+echo 1 > /proc/sys/net/ipv4/ip_forward
+#在centos7
+ping 10.0.0.2
+#在centos7-3
+tcp -Un -i enp0s3
+wireshark
+///ip addr add 192.168.1.254 brd + dev ens0s3
+///ip route add default via 192.168.1.
 ```
 
 7-1
