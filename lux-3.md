@@ -620,9 +620,67 @@ wireshark
 
 # 第11周
 
+```
+su
+systemctl status NetworkManager
+systemctl stop NetworkManager
+systemctl start network
+cd /etc/sysconfig/network-scripts/
+gedit ifcfg-enp0s3///編輯網路卡
+```
+
+我的:(原本)
+```
+TYPE=Ethernet
+PROXY_METHOD=none
+BROWSER_ONLY=no
+BOOTPROTO=dhcp
+DEFROUTE=yes
+IPV4_FAILURE_FATAL=no
+IPV6INIT=yes
+IPV6_AUTOCONF=yes
+IPV6_DEFROUTE=yes
+IPV6_FAILURE_FATAL=no
+IPV6_ADDR_GEN_MODE=stable-privacy
+NAME=enp0s3
+UUID=42e70816-ea62-4c55-8319-9c7bb8f68c97
+DEVICE=enp0s3
+ONBOOT=no
+```
+改成如下:
+```
+TYPE=Ethernet
+BOOTPROTO=static
+NAME=enp0s3
+DEVICE=enp0s3
+IPADDR=10.0.2.100(enp0s3預設是10.0.2.10)
+NETMASK=255.255.255.0
+GATEWAY=10.0.2.2(netstat -rn中的GATEWAY)
+```
+```
+ls
+rm ifcfg-Wired_connection_*
+y
+y
+cat ifcfg-enp0s3
+
+systemctl restart network
+systemctl disable NetworkManager
+systemctl enable networkManager
+cat ifcfg-ens33
 systemctl status network
-
-
+ifconfig
+ping 8.8.8.8
+```
+dns server
+```
+vim /etc/resol.conf
+search localdomain
+nameserver 8.8.8.8
+nameserver 9.9.9.9
+cat /etc/resol.conf
+ping tw.yahoo.com
+```
 ![image](https://user-images.githubusercontent.com/79733353/201595615-9e7e9e84-c335-47f8-aac3-88af3de64efd.png)
 
 ![image](https://user-images.githubusercontent.com/79733353/201595640-149ad6ca-9ab4-41b4-80ae-d5f48bc9c319.png)
@@ -635,9 +693,114 @@ systemctl status network
 
 ![image](https://user-images.githubusercontent.com/79733353/201606516-7c2bfdd0-d131-457c-a4e7-f7376f6980dd.png)
 
-[https://www.lijyyh.com/2011/11/0-balance-rr-l-round-robin-salve-salve.html](https://www.lijyyh.com/2011/11/0-balance-rr-l-round-robin-salve-salve.html)
 
-### 第11周
+# 第12周
+
+###  [CentOS 7.x安裝telnet服務端](https://blog.csdn.net/l_liangkk/article/details/105401435)
+```
+rpm -qa | grep telnet
+yum install -y telnet*
+rpm -qa | grep xinetd
+yum install -y xinetd
+# 启动telnet和依赖的xinetd服务
+systemctl restart xinetd
+ps -ef | grep xinetd
+ps -ef | grep telnet
+systemctl enable xinetd
+systemctl enable telnet.socket
+```
+另一台
+```
+telnet 192.168.x.x
+```
+### [Linux 建立自訂 Systemd 服務教學與範例](https://blog.gtwang.org/linux/linux-create-systemd-service-unit-for-python-echo-server-tutorial-examples/)
+
+要先安裝python3 yum install python3
+
+在 /opt 下建立 echo_server.py
+
+echo_server.py: 別人送什麼東西過來，就回傳什麼回去的伺服器
+
+如果使用python而不是python3，就要把env python3 改成 env python
+```
+vim echo_server.py
+```
+```
+#!/usr/bin/env python3
+import socket
+
+ 建立 socket  (使用IPv4，使用TCP)
+serv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+# 綁定所有網路介面的 9000 連接埠
+# 0.0.0.0 可以從任意介面進來
+serv.bind(('0.0.0.0', 9000))
+
+# 開始接受 client 連線
+serv.listen()
+
+while True:
+    # 接受 client 連線
+    conn, addr = serv.accept()
+    print('Client from', addr)
+
+    while True:
+        # 接收資料
+        data = conn.recv(1024)
+        # 若無資料則離開
+        if not data: break
+        # 傳送資料
+        conn.send(data)
+
+    conn.close()
+    print('Client disconnected')
+```
+這段 Python 程式碼在執行之後，會傾聽所有網路介面的 9000 連接埠，建立連線之後將所有收到的資料送回 client 端。
+
+建立好 /opt/echo_server.py 之後，順便開啟執行權限：
+
+ 開啟執行權限
+```
+chmod +x /opt/echo_server.py
+```
+我們可以先手動測試一下，啟動 echo 伺服器：
+
+ 啟動 echo 伺服器（server 端）
+```
+/opt/echo_server.py
+```
+接著開啟另外一個終端機(同台虛擬機)，使用 nc 指令連線至 9000 連接埠
+
+ 連線至 localhost 的 9000 連接埠（client 端）
+```
+nc localhost 9000
+```
+連上之後，隨意輸入一些文字，送出之後應該就會看到伺服器回應相同的文字
+
+建立設定檔，建立在/etc/systemd/system/echo_server.service
+```
+[Unit]
+Description=Echo Server
+
+[Service]
+Type=simple
+ExecStart=/opt/echo_server.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+設定權限(必須要是root)
+```
+chmod 644 /etc/systemd/system/echo_server.service
+
+# 重新載入 Systemd 設定檔
+systemctl daemon-reload
+# 啟動自訂的 echo 伺服器
+systemctl start echo_server
+# 查看 echo 伺服器狀態
+systemctl status echo_server
+```
 
 ![image](https://user-images.githubusercontent.com/79733353/202985821-9a6f6701-030b-4cb2-bb5d-c5d7da320636.png)
 
@@ -650,7 +813,82 @@ systemctl status network
 [https://blog.gtwang.org/linux/linux-create-systemd-service-unit-for-python-echo-server-tutorial-examples/](https://blog.gtwang.org/linux/linux-create-systemd-service-unit-for-python-echo-server-tutorial-examples/)
 
 
-第12周
+# 第13周
+
+```
+sudo yum install httpd
+sudo systemctl start httpd.service
+getenforce
+cat /etc/selinux/config
+SELINUX=disabled
+cat /etc/httpd/conf/httpd.conf
+cat /etc/httpd/conf/httpd.conf | grep 80
+systemctl start httpd
+http://your_server_IP_address/(http://192.168.56.108/)
+(sudo systemctl enable httpd.service)
+Web服務器啟動並正在運行，接著安裝MariaDB，用來取代MySQL
+
+sudo yum install mariadb-server mariadb
+systemctl start mariadb
+systemctl status mariadb
+mysql_secure_installation
+(#enter)
+Y
+123456
+123456
+Y
+n
+n
+Y
+systemctl enable mariadb
+mysql -u root  -p
+
+(show databases;)
+create database testdb;
+use testdb;
+#db===table===record
+create table addrbook(name varchar(50)not null,phone char(10));
+insert into addrbook(name,phone)value("tom","0912123456");
+insert into addrbook(name,phone)value("marry","0912654321");
+select name,phone from addrbook;
+
+exit
+yum install php-mysql php
+systemctl restart httpd
+cd /var/www/html/
+gedit /var/www/html/info.php
+<?php 
+phpinfo();
+?> 
+http://your_server_IP_address/info.php(http://192.168.56.108/info.php)
+
+gedit /var/www/html/index.php
+<?php
+$servername="127.0.0.1";
+$username="root";
+$password="123456";
+$dbname="testdb";
+
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+if($conn->connect_error){
+  die("connection failed:" . $conn->connect_error);
+}
+
+$sql="select name, phone from addrbook";
+$result = $conn->query($sql);
+
+if($result->num_rows >0){
+  while($row = $result->fetch_assoc()){
+    echo "name:" . $row["name"]." phone:".$row["phone"]."<br>";
+  }
+} else {
+  echo "0 result";
+}
+
+?>
+http://192.168.56.108/index.php
+```
 
 [https://lab.twidc.net/lamplinuxapachemysql-php-centos7/](https://lab.twidc.net/lamplinuxapachemysql-php-centos7/)
 
@@ -667,7 +905,56 @@ systemctl status network
 
 ![image](https://user-images.githubusercontent.com/79733353/204688400-0373b7a0-a40d-498c-bb07-e4b49b786177.png)
 
-## 第13周
+# 第14周
+
+```
+su
+getenforce
+setenforce 0
+cat /etc/selinux/config
+systemctl  status firewalld
+clear
+rpm -qa | grep httpd
+ping 8.8.8.8
+systemctl  status firework
+systemctl  status networkmanager
+ifconfig
+cd
+cd /etc/httpd
+ls
+ls -l
+cd /var/www/html
+cd /etc/httpd
+cd /var/log/httpd/
+```
+```
+cd conf
+ls
+cat /etc/httpd/conf/httpd.conf
+cd ..
+ls
+cd conf.d/
+ls
+```
+```
+systemctl start httpd
+cd /var/log/httpd
+ls
+tail -f access_log #追蹤資料
+ntpdate clock.stdtime.gov.tw
+systemctl restart httpd
+tail -f /var/log/httpd/access_log
+```
+```
+(less /var/log/httpd/access_log)
+gedit /etc/httpd/conf/httpd.conf
+Pidfile "/run/httpd.pid"
+systemctl restart httpd
+systemctl status httpd
+cat /run/httpd.pid
+netstat -tunlp |grep 80
+```
+
 
 ![image](https://user-images.githubusercontent.com/79733353/206062410-2040d990-750c-4e9a-af45-a03995e6f954.png)
 
@@ -685,11 +972,67 @@ systemctl status network
 
 ![image](https://user-images.githubusercontent.com/79733353/206063561-3ed0624d-2e9d-4a39-b60f-355662d6efcb.png)
 
+# 第15周
 
+[如何在CentOS 7配置Apache虛擬主機](https://www.myfreax.com/how-to-set-up-apache-virtual-hosts-on-centos-7/)
 
+準備兩個資料夾: a.com、b.com (在/var/www/資料夾下面)
+```
+cd /var/www
+mkdir a.com
+mkdir b.com
+echo "www.a.com" > ./a.com/index.html
+echo "www.b.com" > ./b.com/index.html
+```
+編輯設定檔案，名稱不是很重要，只是提醒是哪個的配置檔，不過結尾要.conf，因為在/etc/httpd/conf.d 有設定選項: IncludeOptional conf.d/*.conf
+```
+cd /etc/httpd/conf.d
+vim a.com.conf   
+vim b.com.conf
 
+```
+```
+#a.com.conf
+<VirtualHost *:80>
+    ServerName a.com
+    ServerAlias www.a.com
+    ServerAdmin webmaster@a.com
+    DocumentRoot /var/www/a.com
 
+    <Directory /var/www/a.com>
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+    </Directory>
 
+    ErrorLog /var/log/httpd/a.com-error.log
+    CustomLog /var/log/httpd/a.com-access.log combined
+</VirtualHost>
+#b.com.conf
+<VirtualHost *:80>
+    ServerName b.com
+    ServerAlias www.b.com
+    ServerAdmin webmaster@b.com
+    DocumentRoot /var/www/b.com
+
+    <Directory /var/www/b.com>
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+    </Directory>
+
+    ErrorLog /var/log/httpd/b.com-error.log
+    CustomLog /var/log/httpd/b.com-access.log combined
+</VirtualHost>
+```
+重新啟動伺服器
+```
+systemctl restart httpd
+systemctl status httpd
+```
+#C:\Windows\System32\drivers\etc\hosts
+```
+192.168.56.108        www.a.com
+192.168.56.108        www.b.com
+```
 
 
 
